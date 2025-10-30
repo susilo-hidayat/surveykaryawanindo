@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Penelitian Psikologi UGM</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f7f9fc; 
+            color: #333;
+            line-height: 1.7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box; 
+        }
+        .icon {
+            width: 1.2em;
+            height: 1.2em;
+            margin-right: 10px;
+            vertical-align: middle;
+            stroke-width: 2;
+        }
+        .survey-container {
+            max-width: 700px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 16px; 
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); 
+            padding: 35px 45px;
+            text-align: left;
+            border-top: 6px solid #0055a5; 
+        }
+        .header-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0055a5;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .header-title .icon {
+            width: 1.3em;
+            height: 1.3em;
+            margin-right: 12px;
+            stroke: #0055a5;
+        }
+        .researcher-info {
+            background-color: #eaf2f9; 
+            border-left: 5px solid #0055a5;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #444;
+        }
+        .info-item {
+            display: flex;
+            align-items: flex-start; 
+            margin-bottom: 15px;
+        }
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+        .info-item .icon {
+            color: #0055a5;
+            flex-shrink: 0; 
+            margin-top: 4px; 
+        }
+        .info-item p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .info-item p strong {
+            font-weight: 600;
+            color: #333;
+            display: block; 
+        }
+        .consent-info h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+            margin-top: 20px;
+        }
+        .consent-info p {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        .consent-info strong {
+            color: #d9534f; 
+            font-weight: 700;
+        }
+        #action-area {
+            margin-top: 30px;
+            padding: 20px 25px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        
+        /* --- FITUR 2: CSS Label Dinamis --- */
+        .progress-label {
+            font-size: 0.95rem;
+            color: #444;
+            margin-bottom: 10px;
+            font-weight: 500;
+            /* Transisi untuk efek fade */
+            transition: opacity 0.4s ease-in-out; 
+        }
+        .progress-bar-container {
+            height: 28px;
+            width: 100%;
+            background-color: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden; 
+            border: 1px solid #ddd;
+        }
+        .progress-bar-fill {
+            width: 99.9%; 
+            height: 100%;
+            background-color: #a0c4e4; 
+            transition: width 0.6s ease-out, background-color 0.6s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end; 
+        }
+        .progress-percentage {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #003366; 
+            padding: 0 10px;
+            transition: color 0.6s ease-out;
+        }
+        .progress-bar-fill.completed {
+            width: 100%;
+            background-color: #0055a5; 
+        }
+        .progress-bar-fill.completed .progress-percentage {
+            color: #ffffff; 
+        }
+
+        /* --- FITUR 1: CSS Estimasi Waktu --- */
+        .time-estimate {
+            text-align: center;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #555;
+            margin-top: 10px;
+            margin-bottom: 0px;
+        }
+
+        .consent-check {
+            margin-top: 20px;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+        .consent-check:hover {
+            background-color: #f4f4f4;
+        }
+        .consent-check input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            transform: translateY(2px);
+        }
+        .consent-check label {
+            font-size: 1rem;
+            color: #333;
+            cursor: pointer;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+        .cta-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 15px 20px;
+            margin-top: 15px;
+            background-color: #0055a5; 
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+        }
+        .cta-button:hover:not(.disabled) {
+            background-color: #004488; 
+            transform: translateY(-3px); 
+            box-shadow: 0 4px 12px rgba(0, 85, 165, 0.2);
+        }
+        .cta-button.disabled {
+            background-color: #cccccc; 
+            color: #888888;
+            cursor: not-allowed; 
+            pointer-events: none; 
+            opacity: 0.7;
+        }
+        
+        /* --- FITUR 3: CSS Animasi "Button Ready" --- */
+        @keyframes pulseButton {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 85, 165, 0.3); }
+            70% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(0, 85, 165, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 85, 165, 0); }
+        }
+        .button-ready-animation {
+            /* Menerapkan animasi pulse */
+            animation: pulseButton 0.7s ease-out;
+        }
+
+        #confirmation-message {
+            display: none; 
+            text-align: center;
+            padding: 30px;
+            border: 2px solid #28a745; 
+            background-color: #f4fdf4; 
+            border-radius: 12px;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        #confirmation-message .icon-success {
+            width: 60px;
+            height: 60px;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+        #confirmation-message h2 {
+            color: #28a745; 
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        #confirmation-message p {
+            font-size: 1.1rem;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="icon-header" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </symbol>
+        <symbol id="icon-user" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </symbol>
+        <symbol id="icon-academic" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </symbol>
+        <symbol id="icon-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </symbol>
+        <symbol id="icon-clock" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </symbol>
+    </svg>
+
+    <div class="survey-container">
+        
+        <div class="header-title">
+            <svg class="icon"><use xlink:href="#icon-header"></use></svg>
+            Undangan Partisipasi Penelitian
+        </div>
+
+        <div class="researcher-info">
+            <div class="info-item">
+                <svg class="icon"><use xlink:href="#icon-user"></use></svg>
+                <p><strong>Peneliti:</strong>
+                Alya Zhafira Indrasari<br>
+                <em>Mahasiswa Program Magister Psikologi UGM (Klinis)</em></p>
+            </div>
+            <div class="info-item">
+                <svg class="icon"><use xlink:href="#icon-academic"></use></svg>
+                <p><strong>Pembimbing:</strong>
+                Diana Setiyawati, S.Psi., MHSc., Ph.D., Psikolog</p>
+            </div>
+        </div>
+
+        <div class="consent-info">
+            <h2>Kepada Yth. Calon Partisipan,</h2>
+            <p>
+                Perkenalkan, saya Alya Zhafira Indrasari, mahasiswa Program Magister Psikologi UGM Bidang Klinis yang saat ini sedang melaksanakan tugas akhir di bawah bimbingan Diana Setiyawati, S.Psi., MHSc., Ph.D., Psikolog.
+            </p>
+            <p>
+                Saya bermaksud mengundang Anda untuk berpartisipasi dalam penelitian yang saya lakukan. Sebelum memutuskan untuk berpartisipasi, Anda perlu terlebih dahulu membaca penjelasan di bawah ini. Anda juga dapat mendiskusikan penjelasan tersebut dengan orang lain bila diperlukan.
+            </p>
+            <p>
+                Perlu diketahui bahwa <strong>partisipasi dalam penelitian ini bersifat sukarela dan tanpa paksaan.</strong> Terima kasih.
+            </p>
+        </div>
+
+        <div id="action-area">
+            
+            <div class="progress-visual">
+                <div class="progress-label" id="progressLabel">Partisipasi Anda akan melengkapi data penelitian ini</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progressBar">
+                        <span class="progress-percentage" id="progressText">99.9%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="time-estimate">
+                <svg class="icon" style="width: 1em; height: 1em; margin-right: 5px;"><use xlink:href="#icon-clock"></use></svg>
+                Estimasi waktu pengerjaan: <strong>5-7 menit</strong>
+            </p>
+
+            <div class="consent-check">
+                <input type="checkbox" id="agreeCheck">
+                <label for="agreeCheck">Saya telah membaca dan setuju untuk berpartisipasi.</label>
+            </div>
+
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfVOXz-ylRIKo7PXc1xzKbxLJnzGPmssX7TsmzByL8Irew1hg/viewform?usp=dialog"
+               id="surveyButton"
+               class="cta-button disabled"
+               target="_blank" 
+               rel="noopener noreferrer">
+               Lanjutkan ke Survei
+            </a>
+        </div>
+        
+        <div id="confirmation-message">
+            <svg class="icon-success"><use xlink:href="#icon-success"></use></svg>
+            <h2>Terima Kasih!</h2>
+            <p>
+                Survei telah terbuka di <strong>tab baru</strong> browser Anda.
+                <br>
+                Silakan lanjutkan pengisian di sana.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // Ambil semua elemen
+            const agreeCheckbox = document.getElementById("agreeCheck");
+            const surveyButton = document.getElementById("surveyButton");
+            const progressBar = document.getElementById("progressBar");
+            const progressText = document.getElementById("progressText");
+            const progressLabel = document.getElementById("progressLabel");
+            const actionArea = document.getElementById("action-area");
+            const confirmationMessage = document.getElementById("confirmation-message");
+
+            // Variabel untuk interval teks dinamis
+            let textInterval;
+
+            // Cek localStorage
+            const isCompleted = localStorage.getItem('surveyCompleted');
+            
+            if (isCompleted === 'true') {
+                // JIKA SUDAH SELESAI
+                actionArea.style.display = "none";
+                confirmationMessage.style.display = "block";
+                
+            } else {
+                // JIKA BELUM SELESAI (kunjungan pertama)
+                
+                // --- FITUR 2: Logika Label Teks Dinamis ---
+                const engagingMessages = [
+                    "Partisipasi Anda akan melengkapi data penelitian ini",
+                    "Satu langkah lagi untuk berkontribusi pada ilmu pengetahuan",
+                    "Data Anda sangat berarti bagi kami",
+                    "Membantu kemajuan penelitian psikologi klinis"
+                ];
+                let messageIndex = 0;
+
+                // Fungsi untuk mengganti teks dengan efek fade
+                function rotateMessage() {
+                    progressLabel.style.opacity = 0; // Mulai fade out
+                    
+                    setTimeout(() => {
+                        messageIndex = (messageIndex + 1) % engagingMessages.length;
+                        progressLabel.textContent = engagingMessages[messageIndex];
+                        progressLabel.style.opacity = 1; // Selesai fade in
+                    }, 400); // Waktu ini harus sesuai dengan transisi CSS (0.4s)
+                }
+                
+                // Mulai interval (setiap 4 detik)
+                textInterval = setInterval(rotateMessage, 4000);
+
+                // --- Logika Checkbox (dengan FITUR 3) ---
+                agreeCheckbox.addEventListener("change", function() {
+                    if (this.checked) {
+                        surveyButton.classList.remove("disabled");
+                        surveyButton.textContent = "Saya Setuju & Mulai Survei";
+                        
+                        // --- FITUR 3: Terapkan Animasi "Button Ready" ---
+                        surveyButton.classList.add('button-ready-animation');
+                        
+                        // Hapus kelas animasi setelah selesai agar bisa di-trigger lagi
+                        surveyButton.addEventListener('animationend', () => {
+                            surveyButton.classList.remove('button-ready-animation');
+                        }, { once: true }); // 'once: true' otomatis hapus listener
+
+                    } else {
+                        surveyButton.classList.add("disabled");
+                        surveyButton.textContent = "Lanjutkan ke Survei";
+                    }
+                });
+
+                // --- Logika Klik Tombol ---
+                surveyButton.addEventListener("click", function(event) {
+                    if (!surveyButton.classList.contains("disabled")) {
+                        event.preventDefault();
+                        
+                        // Hentikan interval teks dinamis
+                        clearInterval(textInterval);
+
+                        // Animasi 100%
+                        progressBar.classList.add("completed");
+                        progressText.textContent = "100%";
+                        progressLabel.textContent = "Data Terverifikasi!";
+                        progressLabel.style.opacity = 1; // Pastikan terlihat
+                        progressLabel.style.color = "#0055a5"; 
+                        progressLabel.style.fontWeight = "600";
+
+                        // Simpan ke localStorage
+                        localStorage.setItem('surveyCompleted', 'true');
+
+                        const surveyUrl = this.href;
+
+                        setTimeout(function() {
+                            window.open(surveyUrl, '_blank');
+                            actionArea.style.display = "none";
+                            confirmationMessage.style.display = "block";
+                            confirmationMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }, 700); 
+                    }
+                });
+                
+                // UX Kecil
+                document.querySelector(".consent-check label").addEventListener("click", function(e) {
+                    if (e.target.id !== "agreeCheck") {
+                        agreeCheckbox.checked = !agreeCheckbox.checked;
+                        agreeCheckbox.dispatchEvent(new Event('change'));
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
