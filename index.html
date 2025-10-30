@@ -67,9 +67,7 @@
             align-items: flex-start; 
             margin-bottom: 15px;
         }
-        .info-item:last-child {
-            margin-bottom: 0;
-        }
+        .info-item:last-child { margin-bottom: 0; }
         .info-item .icon {
             color: #0055a5;
             flex-shrink: 0; 
@@ -109,60 +107,105 @@
             border-radius: 8px;
             border: 1px solid #eee;
         }
-        
-        /* --- FITUR 2: CSS Label Dinamis --- */
+        .progress-visual {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 20px;
+        }
         .progress-label {
             font-size: 0.95rem;
             color: #444;
             margin-bottom: 10px;
             font-weight: 500;
-            /* Transisi untuk efek fade */
-            transition: opacity 0.4s ease-in-out; 
         }
-        .progress-bar-container {
-            height: 28px;
+        
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+
+        .progress-bar-water {
+            position: relative;
+            height: 50px; 
             width: 100%;
             background-color: #e9ecef;
-            border-radius: 15px;
+            border-radius: 25px; 
             overflow: hidden; 
-            border: 1px solid #ddd;
+            border: 2px solid #ddd;
         }
+        
         .progress-bar-fill {
-            width: 99.9%; 
+            /* *** PERUBAHAN CSS *** */
+            width: 0%; /* Mulai dari 0% */
             height: 100%;
+            position: absolute;
+            bottom: 0;
+            left: 0;
             background-color: #a0c4e4; 
-            transition: width 0.6s ease-out, background-color 0.6s ease-out;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end; 
+            /* Transisi width diubah agar lebih lambat untuk animasi 0 -> 99.9 */
+            transition: width 10s ease-out, background-color 0.6s ease-out;
         }
+        
+        .wave {
+            position: absolute;
+            top: -15px; 
+            left: -50%;
+            width: 200%; 
+            height: 40px; 
+            background-color: #a0c4e4; 
+            border-radius: 40% 45%;
+            animation: wave 10s linear infinite;
+            transition: background-color 0.6s ease-out;
+        }
+        
+        #wave2 {
+            animation-duration: 12s;
+            animation-direction: reverse;
+            opacity: 0.7;
+        }
+
         .progress-percentage {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: #003366; 
-            padding: 0 10px;
-            transition: color 0.6s ease-out;
+            position: absolute;
+            z-index: 10; 
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.1rem;
+            font-weight: 700;
+             /* *** PERUBAHAN CSS *** */
+            color: #aaa; /* Warna awal (saat 0%) */
+            /* Transisi warna teks agar sinkron */
+            transition: color 1.5s ease-out;
         }
+        
+        /* Style saat Selesai (100%) */
         .progress-bar-fill.completed {
             width: 100%;
             background-color: #0055a5; 
         }
-        .progress-bar-fill.completed .progress-percentage {
+        .progress-bar-fill.completed .wave {
+            background-color: #0055a5; 
+        }
+        .progress-bar-water.completed .progress-percentage {
             color: #ffffff; 
         }
+        
+        /* Style saat mencapai 99.9% (setelah load) */
+        .progress-bar-water.loaded .progress-percentage {
+             color: #003366; /* Warna saat terisi */
+        }
 
-        /* --- FITUR 1: CSS Estimasi Waktu --- */
+        /* ---------------------------------- */
+
         .time-estimate {
             text-align: center;
             font-size: 0.9rem;
             font-style: italic;
             color: #555;
-            margin-top: 10px;
-            margin-bottom: 0px;
+            margin-top: 20px; 
         }
-
         .consent-check {
-            margin-top: 20px;
+            margin-top: 10px;
             padding: 10px;
             cursor: pointer;
             border-radius: 8px;
@@ -215,14 +258,12 @@
             opacity: 0.7;
         }
         
-        /* --- FITUR 3: CSS Animasi "Button Ready" --- */
         @keyframes pulseButton {
             0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 85, 165, 0.3); }
             70% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(0, 85, 165, 0); }
             100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 85, 165, 0); }
         }
         .button-ready-animation {
-            /* Menerapkan animasi pulse */
             animation: pulseButton 0.7s ease-out;
         }
 
@@ -318,11 +359,14 @@
         <div id="action-area">
             
             <div class="progress-visual">
-                <div class="progress-label" id="progressLabel">Partisipasi Anda akan melengkapi data penelitian ini</div>
-                <div class="progress-bar-container">
+                <div class="progress-label" id="progressLabel">Progres Pengumpulan Data</div>
+                
+                <div class="progress-bar-container progress-bar-water" id="waterContainer">
                     <div class="progress-bar-fill" id="progressBar">
-                        <span class="progress-percentage" id="progressText">99.9%</span>
+                        <div class="wave" id="wave1"></div>
+                        <div class="wave" id="wave2"></div>
                     </div>
+                    <span class="progress-percentage" id="progressText">0%</span>
                 </div>
             </div>
             
@@ -346,7 +390,7 @@
         </div>
         
         <div id="confirmation-message">
-            <svg class="icon-success"><use xlink:href="#icon-success"></use></svg>
+            <svg class="icon-success"><use xlink:href="#icon-success"></svg>
             <h2>Terima Kasih!</h2>
             <p>
                 Survei telah terbuka di <strong>tab baru</strong> browser Anda.
@@ -368,9 +412,7 @@
             const progressLabel = document.getElementById("progressLabel");
             const actionArea = document.getElementById("action-area");
             const confirmationMessage = document.getElementById("confirmation-message");
-
-            // Variabel untuk interval teks dinamis
-            let textInterval;
+            const waterContainer = document.getElementById("waterContainer");
 
             // Cek localStorage
             const isCompleted = localStorage.getItem('surveyCompleted');
@@ -383,42 +425,45 @@
             } else {
                 // JIKA BELUM SELESAI (kunjungan pertama)
                 
-                // --- FITUR 2: Logika Label Teks Dinamis ---
-                const engagingMessages = [
-                    "Partisipasi Anda akan melengkapi data penelitian ini",
-                    "Satu langkah lagi untuk berkontribusi pada ilmu pengetahuan",
-                    "Data Anda sangat berarti bagi kami",
-                    "Membantu kemajuan penelitian psikologi klinis"
-                ];
-                let messageIndex = 0;
+                // --- PERUBAHAN UTAMA: Animasi 0 -> 99.9% ---
+                // Beri sedikit waktu (misal 300ms) agar halaman render, lalu mulai animasi
+                setTimeout(() => {
+                    // 1. Memicu animasi CSS untuk mengisi tangki
+                    progressBar.style.width = '99.9%';
+                    // 2. Memicu transisi CSS untuk warna teks
+                    waterContainer.classList.add('loaded');
 
-                // Fungsi untuk mengganti teks dengan efek fade
-                function rotateMessage() {
-                    progressLabel.style.opacity = 0; // Mulai fade out
-                    
-                    setTimeout(() => {
-                        messageIndex = (messageIndex + 1) % engagingMessages.length;
-                        progressLabel.textContent = engagingMessages[messageIndex];
-                        progressLabel.style.opacity = 1; // Selesai fade in
-                    }, 400); // Waktu ini harus sesuai dengan transisi CSS (0.4s)
-                }
-                
-                // Mulai interval (setiap 4 detik)
-                textInterval = setInterval(rotateMessage, 4000);
+                    // 3. Memicu animasi counter JS untuk teks
+                    let currentPercent = 0.0;
+                    let targetPercent = 99.9;
+                    let animationDuration = 10000; // 1.5 detik (sesuai transisi CSS)
+                    let stepTime = 20; // update setiap 20ms
+                    let totalSteps = animationDuration / stepTime;
+                    let increment = targetPercent / totalSteps;
 
-                // --- Logika Checkbox (dengan FITUR 3) ---
+                    let counter = setInterval(() => {
+                        currentPercent += increment;
+                        if (currentPercent >= targetPercent) {
+                            clearInterval(counter);
+                            progressText.textContent = '99.9%';
+                        } else {
+                            progressText.textContent = currentPercent.toFixed(1) + '%';
+                        }
+                    }, stepTime);
+
+                }, 300); // Penundaan 300ms
+                // ---------------------------------------------
+
+                // --- Logika Checkbox (dengan Animasi "Button Ready") ---
                 agreeCheckbox.addEventListener("change", function() {
                     if (this.checked) {
                         surveyButton.classList.remove("disabled");
                         surveyButton.textContent = "Saya Setuju & Mulai Survei";
                         
-                        // --- FITUR 3: Terapkan Animasi "Button Ready" ---
                         surveyButton.classList.add('button-ready-animation');
-                        
-                        // Hapus kelas animasi setelah selesai agar bisa di-trigger lagi
                         surveyButton.addEventListener('animationend', () => {
                             surveyButton.classList.remove('button-ready-animation');
-                        }, { once: true }); // 'once: true' otomatis hapus listener
+                        }, { once: true });
 
                     } else {
                         surveyButton.classList.add("disabled");
@@ -426,25 +471,21 @@
                     }
                 });
 
-                // --- Logika Klik Tombol ---
+                // --- Logika Klik Tombol (99.9 -> 100%) ---
                 surveyButton.addEventListener("click", function(event) {
                     if (!surveyButton.classList.contains("disabled")) {
                         event.preventDefault();
                         
-                        // Hentikan interval teks dinamis
-                        clearInterval(textInterval);
-
                         // Animasi 100%
                         progressBar.classList.add("completed");
+                        waterContainer.classList.add("completed"); 
+                        
                         progressText.textContent = "100%";
-                        progressLabel.textContent = "Data Terverifikasi!";
-                        progressLabel.style.opacity = 1; // Pastikan terlihat
-                        progressLabel.style.color = "#0055a5"; 
+                        progressLabel.textContent = "Kontribusi Diterima!";
                         progressLabel.style.fontWeight = "600";
+                        progressLabel.style.color = "#0055a5";
 
-                        // Simpan ke localStorage
                         localStorage.setItem('surveyCompleted', 'true');
-
                         const surveyUrl = this.href;
 
                         setTimeout(function() {
